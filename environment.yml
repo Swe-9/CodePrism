@@ -1,0 +1,8 @@
+# Database binaries only. The app uses a separate uv-managed Python 3.12 venv.
+# Installer resolves these exact releases into .runtime/postgres/.
+name: codeprism-postgres
+channels:
+  - conda-forge
+dependencies:
+  - postgresql=18.7
+  - pgvector=0.8.6

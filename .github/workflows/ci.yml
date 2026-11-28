@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies (locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check app scripts tests
+
+      # PostgreSQL integration tests skip without RUN_DB_TESTS=1; no API keys are used.
+      - name: Unit tests
+        env:
+          GEMINI_API_KEY: ""
+          GOOGLE_API_KEY: ""
+          OPENAI_API_KEY: ""
+        run: uv run pytest -q

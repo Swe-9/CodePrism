@@ -1,0 +1,1485 @@
+{
+  "verified_at": "2026-11-17T05:48:08.304250+00:00",
+  "live": true,
+  "passed": true,
+  "cases": [
+    {
+      "question": "What happens if the card processor takes too long while collecting money?",
+      "checks": {
+        "gemini_provider": true,
+        "gemini_router": true,
+        "expected_lens": true,
+        "expected_function_in_top_four": true,
+        "source_hashes_verified": true,
+        "cited_answer": true
+      },
+      "route": {
+        "perspective": "errors",
+        "confidence": 0.95,
+        "reason": "The question specifically asks about failures and timeouts during a payment processing integration.",
+        "ambiguous": false,
+        "source": "gemini",
+        "vector_column": "errors_vector"
+      },
+      "answer": {
+        "abstained": false,
+        "reason": "",
+        "claims": [
+          {
+            "text": "If the gateway encounters a TimeoutException during charge_order, it raises an HTTPException with status code 504 and the detail 'Gateway timed out; retry with the same key'.",
+            "citations": [
+              "C1"
+            ]
+          }
+        ]
+      },
+      "hits": [
+        {
+          "qualname": "charge_order",
+          "file_path": "payments.py",
+          "similarity": 0.6322839260101318,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "get_payment_status",
+          "file_path": "payments.py",
+          "similarity": 0.6303598472583252,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "create_order",
+          "file_path": "orders.py",
+          "similarity": 0.5980330109596252,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "refund_payment",
+          "file_path": "payments.py",
+          "similarity": 0.5829947342273445,
+          "embedding_dimensions": 768
+        }
+      ],
+      "elapsed_ms": 20173.5
+    },
+    {
+      "question": "Which functions use an in-memory store to keep login sessions?",
+      "checks": {
+        "gemini_provider": true,
+        "gemini_router": true,
+        "expected_lens": true,
+        "expected_function_in_top_four": true,
+        "source_hashes_verified": true,
+        "cited_answer": true
+      },
+      "route": {
+        "perspective": "architecture",
+        "confidence": 0.9,
+        "reason": "The question asks about components like an in-memory store used for managing login sessions, which relates to services and architecture.",
+        "ambiguous": false,
+        "source": "gemini",
+        "vector_column": "architecture_vector"
+      },
+      "answer": {
+        "abstained": false,
+        "reason": "",
+        "claims": [
+          {
+            "text": "The authenticate_user function creates a one-hour Redis session to keep login sessions in an in-memory store.",
+            "citations": [
+              "C1"
+            ]
+          },
+          {
+            "text": "The get_current_user function resolves the Redis session token to check active login sessions from the in-memory store.",
+            "citations": [
+              "C2"
+            ]
+          }
+        ]
+      },
+      "hits": [
+        {
+          "qualname": "authenticate_user",
+          "file_path": "auth.py",
+          "similarity": 0.7092359835364841,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "get_current_user",
+          "file_path": "auth.py",
+          "similarity": 0.7014297842979431,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "get_available_stock",
+          "file_path": "inventory.py",
+          "similarity": 0.6650277772562383,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "reserve_stock",
+          "file_path": "inventory.py",
+          "similarity": 0.6446484711556727,
+          "embedding_dimensions": 768
+        }
+      ],
+      "elapsed_ms": 13733.4
+    },
+    {
+      "question": "How is a customer's purchase created from start to finish?",
+      "checks": {
+        "gemini_provider": true,
+        "gemini_router": true,
+        "expected_lens": true,
+        "expected_function_in_top_four": true,
+        "source_hashes_verified": true,
+        "cited_answer": true
+      },
+      "route": {
+        "perspective": "behavior",
+        "confidence": 0.9,
+        "reason": "The question asks about the start-to-finish process and business logic of creating a purchase.",
+        "ambiguous": false,
+        "source": "gemini",
+        "vector_column": "behavior_vector"
+      },
+      "answer": {
+        "abstained": false,
+        "reason": "The provided code details the complete process of order creation, starting from validation and stock reservation, to calculating the server-side price, inserting the pending order, attempting payment, and finally confirming the order or handling failures by releasing stock.",
+        "claims": [
+          {
+            "text": "Order creation begins by validating that the quantity is positive and fetching the product's unit price and currency from the database using the SKU.",
+            "citations": [
+              "C1"
+            ]
+          },
+          {
+            "text": "An order ID is generated to reserve inventory stock via the inventory API, handling potential insufficient stock or inventory service failures.",
+            "citations": [
+              "C1"
+            ]
+          },
+          {
+            "text": "The total amount is calculated server-side, and an order with a 'pending' status is inserted into the database.",
+            "citations": [
+              "C1"
+            ]
+          },
+          {
+            "text": "A payment charge is requested, and upon success, the order status is updated to 'confirmed'; if payment fails, the order is marked failed and reserved stock is released.",
+            "citations": [
+              "C1"
+            ]
+          }
+        ]
+      },
+      "hits": [
+        {
+          "qualname": "create_order",
+          "file_path": "orders.py",
+          "similarity": 0.7067171967074752,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "get_order",
+          "file_path": "orders.py",
+          "similarity": 0.6204581630503048,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "charge_order",
+          "file_path": "payments.py",
+          "similarity": 0.6113384134375114,
+          "embedding_dimensions": 768
+        },
+        {
+          "qualname": "cancel_order",
+          "file_path": "orders.py",
+          "similarity": 0.5891855816576935,
+          "embedding_dimensions": 768
+        }
+      ],
+      "elapsed_ms": 12155.6
+    }
+  ],
+  "provider": "gemini",
+  "annotation_model": "gemini-3.5-flash-lite",
+  "embedding_model": "gemini-embedding-001",
+  "dimensions": 768,
+  "ingestion": {
+    "status": "succeeded",
+    "repository_id": "36d91fe4-a21c-4212-a039-be8b8e07863e",
+    "repository_name": "sample_repo",
+    "run_id": "c966be64-78b5-44b0-810c-677b5b1a68fd",
+    "profile_id": "0184b61734cc530a81b12eeb26f308e860ec1e19bb3db20394ed04ae546c3a0d",
+    "provider": "gemini",
+    "annotation_model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "dimensions": 768,
+    "files_parsed": 4,
+    "units_discovered": 12,
+    "created": 0,
+    "updated": 0,
+    "skipped": 12,
+    "deleted": 0,
+    "vectors_generated": 0,
+    "elapsed_seconds": 0.05,
+    "unsupported_files": [],
+    "files_without_functions": [],
+    "notice": "GEMINI MODE: generated English perspectives and semantic embeddings. Raw source was stored independently, without LLM rewriting."
+  },
+  "database_readback": {
+    "verified_at": "2026-11-17T05:48:08.624376+00:00",
+    "server": {
+      "postgresql_version": "18.7",
+      "pgvector_version": "0.8.6",
+      "database": "codeprism",
+      "database_user": "codeprism_app",
+      "app_is_superuser": false,
+      "schema_version": 2
+    },
+    "repository": "sample_repo",
+    "provider": "gemini",
+    "annotation_model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "annotation_profile_id": "0184b61734cc530a81b12eeb26f308e860ec1e19bb3db20394ed04ae546c3a0d",
+    "python_files": 4,
+    "code_units": 12,
+    "perspective_texts": 36,
+    "stored_vectors": 36,
+    "dimensions_per_vector": 768,
+    "checks": {
+      "exact_function_count": true,
+      "same_function_keys": true,
+      "raw_source_matches_parser": true,
+      "raw_source_hashes_match": true,
+      "context_hashes_match": true,
+      "all_three_texts_nonblank": true,
+      "all_three_vectors_match_profile_dimensions": true,
+      "all_vectors_finite_and_nonzero": true,
+      "three_distinct_perspective_vectors_per_function": true,
+      "single_active_annotation_profile": true,
+      "three_hnsw_indexes_for_profile_dimensions": true,
+      "source_and_six_annotations_enforced_not_null": true
+    },
+    "all_checks_passed": true,
+    "hnsw_indexes": [
+      {
+        "indexname": "code_units_architecture_768_hnsw",
+        "indexdef": "CREATE INDEX code_units_architecture_768_hnsw ON assistant.code_units USING hnsw (((architecture_vector)::vector(768)) vector_cosine_ops) WHERE (embedding_dimensions = 768)"
+      },
+      {
+        "indexname": "code_units_architecture_hnsw",
+        "indexdef": "CREATE INDEX code_units_architecture_hnsw ON assistant.code_units USING hnsw (((architecture_vector)::vector(1536)) vector_cosine_ops) WHERE (embedding_dimensions = 1536)"
+      },
+      {
+        "indexname": "code_units_behavior_768_hnsw",
+        "indexdef": "CREATE INDEX code_units_behavior_768_hnsw ON assistant.code_units USING hnsw (((behavior_vector)::vector(768)) vector_cosine_ops) WHERE (embedding_dimensions = 768)"
+      },
+      {
+        "indexname": "code_units_behavior_hnsw",
+        "indexdef": "CREATE INDEX code_units_behavior_hnsw ON assistant.code_units USING hnsw (((behavior_vector)::vector(1536)) vector_cosine_ops) WHERE (embedding_dimensions = 1536)"
+      },
+      {
+        "indexname": "code_units_errors_768_hnsw",
+        "indexdef": "CREATE INDEX code_units_errors_768_hnsw ON assistant.code_units USING hnsw (((errors_vector)::vector(768)) vector_cosine_ops) WHERE (embedding_dimensions = 768)"
+      },
+      {
+        "indexname": "code_units_errors_hnsw",
+        "indexdef": "CREATE INDEX code_units_errors_hnsw ON assistant.code_units USING hnsw (((errors_vector)::vector(1536)) vector_cosine_ops) WHERE (embedding_dimensions = 1536)"
+      }
+    ],
+    "notice": "Gemini annotations stored; this check does not evaluate semantic quality.",
+    "units": [
+      {
+        "id": "3003f0da-b2ed-4354-9ec0-2b2133147d04",
+        "file_path": "auth.py",
+        "qualname": "authenticate_user",
+        "lines": [
+          21,
+          45
+        ],
+        "source_sha256": "0ac9050ed0d268c1079b97c1b845f0ab83f31ec77e486792e8d7535788b87de5",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function authenticates a user by verifying their email and password against a PostgreSQL database and creating an expiring session in Redis. It accepts an email, password, database connection, and Redis cache, returning a dictionary containing a bearer access token and expiration details upon success. Passwords are securely hashed using PBKDF2 with a salt and compared in constant time, and disabled accounts are prevented from logging in.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "57533171c9becd32086ace8181eac9433b9533616fb80f0912bfbff11d58523a",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.001071167178452015
+              },
+              {
+                "index": 1,
+                "value": 0.01857781410217285
+              },
+              {
+                "index": 2,
+                "value": -0.029541410505771637
+              },
+              {
+                "index": 3,
+                "value": -0.11436314135789871
+              },
+              {
+                "index": 4,
+                "value": -0.04032163694500923
+              }
+            ]
+          },
+          "errors": {
+            "text": "The function raises explicit HTTPException instances under specific failure conditions: a 401 status code for invalid credentials (such as a non-existent email or mismatched password hash), and a 403 status code if the user account is disabled. Additionally, any RedisError encountered while setting the session in the cache is caught and re-raised as a 503 HTTPException indicating that the session store is unavailable.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "785a90d919646bd6a241c0aa03da2cbd6be83981c551b1a4f4f9a7b53fa9fec2",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.01059495285153389
+              },
+              {
+                "index": 1,
+                "value": 0.03902348875999451
+              },
+              {
+                "index": 2,
+                "value": -0.01989438757300377
+              },
+              {
+                "index": 3,
+                "value": -0.12387464195489883
+              },
+              {
+                "index": 4,
+                "value": -0.013570557348430157
+              }
+            ]
+          },
+          "architecture": {
+            "text": "The function interacts with a PostgreSQL database via an injected asyncpg Connection to query user credentials, and utilizes an injected Redis client for caching session data with a defined time-to-live. It relies on Python standard libraries like hashlib, hmac, and secrets for cryptographic operations and token generation, while using FastAPI's HTTPException for handling and communicating HTTP-level error responses.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "9df2ec0f3ca0eeaa0f4a9e6f0ddf6932c66bfa4063b12dec57227c244a4e7e2c",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.002946367021650076
+              },
+              {
+                "index": 1,
+                "value": 0.022373583167791367
+              },
+              {
+                "index": 2,
+                "value": -0.048937760293483734
+              },
+              {
+                "index": 3,
+                "value": -0.13817791640758514
+              },
+              {
+                "index": 4,
+                "value": -0.019630804657936096
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "6a245a41-377f-49f8-8948-b006742b4f30",
+        "file_path": "auth.py",
+        "qualname": "get_current_user",
+        "lines": [
+          48,
+          62
+        ],
+        "source_sha256": "3491018c521df02b920a5736f545bb85dfb80ae596255ad5a87f5eb86b6b8135",
+        "annotations": {
+          "behavior": {
+            "text": "Resolves an authentication token by querying a Redis cache for session data and fetching the corresponding user record from a PostgreSQL database. It validates that the session exists, the user is present in the database, and the user account is not disabled. Finally, it returns a dictionary containing the user's stringified ID and email.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "b52d50fd469921777017a8361cc17b82e27b5c15bde79db6c4182f99becdec4d",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.029461609199643135
+              },
+              {
+                "index": 1,
+                "value": 0.0069525958970189095
+              },
+              {
+                "index": 2,
+                "value": -0.04060200974345207
+              },
+              {
+                "index": 3,
+                "value": -0.1339835226535797
+              },
+              {
+                "index": 4,
+                "value": -0.03127202019095421
+              }
+            ]
+          },
+          "errors": {
+            "text": "Raises an HTTP 503 exception if a RedisError occurs while communicating with the session store. Raises an HTTP 401 exception if the session token is expired or unknown, or if the resolved user no longer exists in the database. Raises an HTTP 403 exception if the user account is disabled.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "a056831ae5e9b90011639a6f8aeb949a13de6ea9988ad6f3cb4f25985016e423",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.006434297654777765
+              },
+              {
+                "index": 1,
+                "value": 0.025733398273587227
+              },
+              {
+                "index": 2,
+                "value": -0.022363729774951935
+              },
+              {
+                "index": 3,
+                "value": -0.13742177188396454
+              },
+              {
+                "index": 4,
+                "value": -0.002337381010875106
+              }
+            ]
+          },
+          "architecture": {
+            "text": "Interacts with a Redis cache via an injected Redis client to retrieve session data and a PostgreSQL database via an asyncpg Connection to fetch user details. Relies on FastAPI's HTTPException for signaling error responses and uses the json standard library for parsing session payloads.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "67df6ce2b889a866fdb762d286880a000746299960a116e362fa9a75f5ebad92",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.013680854812264442
+              },
+              {
+                "index": 1,
+                "value": -0.0031523078214377165
+              },
+              {
+                "index": 2,
+                "value": -0.032619014382362366
+              },
+              {
+                "index": 3,
+                "value": -0.16090944409370422
+              },
+              {
+                "index": 4,
+                "value": -0.02734992653131485
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ba51240f-71a7-4409-896d-27804df3ec98",
+        "file_path": "auth.py",
+        "qualname": "revoke_session",
+        "lines": [
+          65,
+          73
+        ],
+        "source_sha256": "edf1fb5f3f7b3dec466ca740734564a5d954a3093b83e5bffd98286770004781",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function revokes an active user session by deleting the corresponding token from a Redis cache. It accepts a session token string and a Redis client instance as inputs, constructing a cache key with a session prefix. The function returns a dictionary indicating whether the session was successfully revoked based on the deletion result.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "cf9cf5222b2900be186dac32824cacc2845bb926045fda66343d7e23d936126d",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.01805810257792473
+              },
+              {
+                "index": 1,
+                "value": 0.01870138943195343
+              },
+              {
+                "index": 2,
+                "value": -0.03964334353804588
+              },
+              {
+                "index": 3,
+                "value": -0.11296577006578445
+              },
+              {
+                "index": 4,
+                "value": -0.029694000259041786
+              }
+            ]
+          },
+          "errors": {
+            "text": "The function validates that a non-empty token is provided, raising an HTTP 400 exception if the validation fails. Any RedisError encountered during the cache deletion operation is caught and re-raised as an HTTP 503 service unavailable exception, wrapping the original error.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "9d6815a4b4503bb2221c7eca477901eadb6c966fe947d139a83ed6c43aabd274",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.020540650933980942
+              },
+              {
+                "index": 1,
+                "value": 0.05613724887371063
+              },
+              {
+                "index": 2,
+                "value": -0.017329126596450806
+              },
+              {
+                "index": 3,
+                "value": -0.12727895379066467
+              },
+              {
+                "index": 4,
+                "value": 0.014613858424127102
+              }
+            ]
+          },
+          "architecture": {
+            "text": "The function interacts directly with an asynchronous Redis cache dependency to perform key deletion operations. It utilizes FastAPI's HTTPException for error responses and relies on the injected Redis client type for data storage access.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "02859db265b8a838ffc6ffb266b3dc3e9952ad9ceb99a077ab550fef1884af5c",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.012325574643909931
+              },
+              {
+                "index": 1,
+                "value": 0.03171256184577942
+              },
+              {
+                "index": 2,
+                "value": -0.0281060803681612
+              },
+              {
+                "index": 3,
+                "value": -0.13471665978431702
+              },
+              {
+                "index": 4,
+                "value": -0.011529527604579926
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e0dcd9b6-028d-43d9-8652-acd4fccb0c92",
+        "file_path": "inventory.py",
+        "qualname": "reserve_stock",
+        "lines": [
+          15,
+          41
+        ],
+        "source_sha256": "0e540dd9ade9f86e4793211c63233f52561cc90efa692fe54bc8f9c0f7137837",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function atomically reserves a specified quantity of an item by its SKU using a database transaction. It checks for existing idempotent reservations, reduces the available stock, and records the new reservation in the database. Finally, it returns a dictionary detailing the reservation status.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "1ea6d98395a9f33e68a6e91b3e082bb33130b28d8427c32bac8df0b776941538",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.006122190970927477
+              },
+              {
+                "index": 1,
+                "value": -0.012174583040177822
+              },
+              {
+                "index": 2,
+                "value": 0.01875201240181923
+              },
+              {
+                "index": 3,
+                "value": -0.13373607397079468
+              },
+              {
+                "index": 4,
+                "value": -0.010016145184636116
+              }
+            ]
+          },
+          "errors": {
+            "text": "It validates that the quantity is positive and that a reservation identifier is provided, raising an HTTP 400 error otherwise. If a reservation ID is reused with different parameters, or if there is insufficient stock, it raises an HTTP 409 conflict error. It also raises an HTTP 404 error if the specified SKU does not exist in the database.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "edd96552a252d01e8b440b7d350b077d953d9ad69d96ce4690095ec7ac9b98ab",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.016588181257247925
+              },
+              {
+                "index": 1,
+                "value": 0.009962708689272404
+              },
+              {
+                "index": 2,
+                "value": 0.04113660007715225
+              },
+              {
+                "index": 3,
+                "value": -0.12403465062379837
+              },
+              {
+                "index": 4,
+                "value": 0.024484174326062202
+              }
+            ]
+          },
+          "architecture": {
+            "text": "It interacts with a PostgreSQL database via an asyncpg Connection object using transactions, advisory locks, and raw SQL queries against stock and reservations tables. While the module context mentions a Redis read cache, no Redis operations are visible within this specific function.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "4dc0e240267b60ddd085520d159298a0c3c88f08c731056b4243300574b5a51d",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.011643314734101295
+              },
+              {
+                "index": 1,
+                "value": -0.0031613295432180166
+              },
+              {
+                "index": 2,
+                "value": 0.009033924899995327
+              },
+              {
+                "index": 3,
+                "value": -0.15106646716594696
+              },
+              {
+                "index": 4,
+                "value": -0.016935596242547035
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "9c30c57b-29d5-46b6-b042-411fc6b45f60",
+        "file_path": "inventory.py",
+        "qualname": "release_stock",
+        "lines": [
+          44,
+          57
+        ],
+        "source_sha256": "8118fd558f6559a2c8c7317cd9cce4550392e85c5fc70b8d1e06c173ccefdea9",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function releases a stock reservation identified by a reservation ID using a database connection. It retrieves the reservation with a row-level lock, checks its existence and current status, and if it is not already released, increments the available stock and updates the reservation status to released. It returns a dictionary containing the reservation ID and a boolean indicating whether the release operation was performed.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "2407c1f36deaff1db0067f2302ad4ce2c2c3dc42c67160e35914e96173b3823f",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.012728294357657433
+              },
+              {
+                "index": 1,
+                "value": -0.008983994834125042
+              },
+              {
+                "index": 2,
+                "value": 0.002613540505990386
+              },
+              {
+                "index": 3,
+                "value": -0.13292892277240753
+              },
+              {
+                "index": 4,
+                "value": -0.00975778978317976
+              }
+            ]
+          },
+          "errors": {
+            "text": "Raises an HTTPException with a 404 status code and detail message if the specified reservation ID does not exist in the database. If the reservation is already marked as released, it gracefully returns a status indicating no changes were made without raising an error.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "3c3413d1bc5f5b54399771b266f1a4e107386e8ee33cad4955ee17d9589ba0cf",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.033039748668670654
+              },
+              {
+                "index": 1,
+                "value": 0.01129554770886898
+              },
+              {
+                "index": 2,
+                "value": 0.017051557078957558
+              },
+              {
+                "index": 3,
+                "value": -0.12361565977334976
+              },
+              {
+                "index": 4,
+                "value": 0.04376434162259102
+              }
+            ]
+          },
+          "architecture": {
+            "text": "Performs operations within an asynchronous database transaction using an asyncpg Connection. Executes SQL queries against PostgreSQL tables named reservations and stock with row-level locking via FOR UPDATE. The module context also mentions a Redis read cache and asyncpg, though only the database connection is directly used within this function.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "6a9c49fb155c032c1af37f0213ff32594aabf04ba6e4142739703b008d48291d",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.010757150128483772
+              },
+              {
+                "index": 1,
+                "value": -0.004304550122469664
+              },
+              {
+                "index": 2,
+                "value": 0.0013402190525084734
+              },
+              {
+                "index": 3,
+                "value": -0.1538015902042389
+              },
+              {
+                "index": 4,
+                "value": -0.023279424756765366
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "9de8a03d-30e7-4d1f-af54-afda7566e688",
+        "file_path": "inventory.py",
+        "qualname": "get_available_stock",
+        "lines": [
+          60,
+          75
+        ],
+        "source_sha256": "bb6d2c1cf31f7eeb2661bfc7a197e82ee553af86aee740ef698810b43317b94f",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function retrieves the available stock for a given product SKU. It first attempts to fetch the value from a Redis cache; if a cache hit occurs, it returns the stock amount along with a cached indicator. On a cache miss or cache failure, it queries the PostgreSQL database, caches the result with a predefined TTL, and returns the stock level.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "c4137af5346d9064bf6741466a2ad4c62c36d82a97e7bb1d7cf83a82b8cc1846",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.0023438481148332357
+              },
+              {
+                "index": 1,
+                "value": 0.008866794407367706
+              },
+              {
+                "index": 2,
+                "value": 0.017479456961154938
+              },
+              {
+                "index": 3,
+                "value": -0.144183948636055
+              },
+              {
+                "index": 4,
+                "value": -0.052952252328395844
+              }
+            ]
+          },
+          "errors": {
+            "text": "The function catches and ignores RedisError exceptions during cache read and write operations to ensure cache outages do not prevent database access. If the SKU is not found in the database, it raises an HTTP 404 error via FastAPI.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "d70e9439a5eebe59c0ae3e9ae413057c14253941316fcd4d148e9d4a2c30dc26",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.009694140404462814
+              },
+              {
+                "index": 1,
+                "value": -0.0013520503416657448
+              },
+              {
+                "index": 2,
+                "value": 0.019286980852484703
+              },
+              {
+                "index": 3,
+                "value": -0.14222173392772675
+              },
+              {
+                "index": 4,
+                "value": -0.005420119501650333
+              }
+            ]
+          },
+          "architecture": {
+            "text": "The function interacts with a Redis cache using asynchronous commands and queries a PostgreSQL database using an asyncpg connection. It depends on the FastAPI framework for raising HTTP exceptions.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "25e0ba4341d3633a8698c27d0d580147deee05f78c1d2388efbde27a1d5f6e69",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.004794126842170954
+              },
+              {
+                "index": 1,
+                "value": 0.0015071105444803834
+              },
+              {
+                "index": 2,
+                "value": -0.014961947686970234
+              },
+              {
+                "index": 3,
+                "value": -0.15017102658748627
+              },
+              {
+                "index": 4,
+                "value": -0.013467028737068176
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "2c0d6688-0006-4a99-9937-381ab15ae8f5",
+        "file_path": "orders.py",
+        "qualname": "create_order",
+        "lines": [
+          17,
+          63
+        ],
+        "source_sha256": "22eeee2981033f62dbb97f29a6e083b71db5beb693b9a87b4688ca3e04c9b5ea",
+        "annotations": {
+          "behavior": {
+            "text": "Creates a new order by validating the quantity, fetching product details from the database, reserving inventory via an external service, recording a pending order, and processing a payment. Upon success, it updates the order status to confirmed and returns the order details. Client-supplied prices are ignored in favor of server-side calculations.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "4508443f51463d7c4fe539a31e2085e038d841cec62f402c04c91f09803e9434",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.0050876447930932045
+              },
+              {
+                "index": 1,
+                "value": 0.026604948565363884
+              },
+              {
+                "index": 2,
+                "value": 0.022279949858784676
+              },
+              {
+                "index": 3,
+                "value": -0.13564175367355347
+              },
+              {
+                "index": 4,
+                "value": 0.020944347605109215
+              }
+            ]
+          },
+          "errors": {
+            "text": "Raises an HTTP 400 exception if the quantity is not positive, an HTTP 404 if the product does not exist, an HTTP 409 for insufficient stock, and an HTTP 502 if the inventory service fails. If the payment fails or encounters a request error, it marks the order as failed in the database and attempts to release the reserved inventory, setting a compensation flag if the release fails.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "716e14f9217de2591327be93b79fe98fb0e3db43ebcd2ebf6be75341f527d647",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.0013991284649819136
+              },
+              {
+                "index": 1,
+                "value": 0.02466147392988205
+              },
+              {
+                "index": 2,
+                "value": 0.020090654492378235
+              },
+              {
+                "index": 3,
+                "value": -0.14617837965488434
+              },
+              {
+                "index": 4,
+                "value": 0.03056989051401615
+              }
+            ]
+          },
+          "architecture": {
+            "text": "Interacts with a PostgreSQL database using an asyncpg connection to query products and insert or update order records. Makes asynchronous HTTP requests via an AsyncClient to external inventory and payment APIs using predefined paths and timeouts.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "5439f77e14469827d78567b2c4ec80b51e0032d6b6c33bda45d36c570c05ae29",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.011217904277145863
+              },
+              {
+                "index": 1,
+                "value": 0.008295532315969467
+              },
+              {
+                "index": 2,
+                "value": 0.030710723251104355
+              },
+              {
+                "index": 3,
+                "value": -0.1473156362771988
+              },
+              {
+                "index": 4,
+                "value": -0.020021812990307808
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "afd48558-da30-4ff2-af66-efd4d30e53c2",
+        "file_path": "orders.py",
+        "qualname": "get_order",
+        "lines": [
+          66,
+          73
+        ],
+        "source_sha256": "3de6ff54c0f80bd7daa695d4289120ef30e85684788277bd81a5cc41b42daf19",
+        "annotations": {
+          "behavior": {
+            "text": "Retrieves a specific order record from the database using its unique identifier and verifies that it belongs to the specified user. It accepts an order identifier, user identifier, and a database connection as inputs, returning the order as a dictionary if ownership is validated.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "032846f1be44c4d367acf4c1d1f4b173a3828937afc44d3e757d9bf919fce0ae",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.011804313398897648
+              },
+              {
+                "index": 1,
+                "value": -0.011409382335841656
+              },
+              {
+                "index": 2,
+                "value": 0.010229349136352539
+              },
+              {
+                "index": 3,
+                "value": -0.12246830761432648
+              },
+              {
+                "index": 4,
+                "value": 0.014641285873949528
+              }
+            ]
+          },
+          "errors": {
+            "text": "Raises an HTTP 404 exception if the order does not exist in the database. Raises an HTTP 403 exception if the retrieved order's user identifier does not match the provided user identifier.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "8fe38302864f77aa385e703cda84b15f2ea40a4b106cc353e67d976f30845a02",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.018025599420070648
+              },
+              {
+                "index": 1,
+                "value": 0.0166486669331789
+              },
+              {
+                "index": 2,
+                "value": 0.01606982760131359
+              },
+              {
+                "index": 3,
+                "value": -0.13474082946777344
+              },
+              {
+                "index": 4,
+                "value": 0.04443563520908356
+              }
+            ]
+          },
+          "architecture": {
+            "text": "Performs an asynchronous database query against PostgreSQL using an asyncpg Connection to fetch the order record. Relies on FastAPI's HTTPException for signaling error responses.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "f1bc173788bcf9a87e51db72ddf6f8872a59c2a94d0fd5af66a7f0b4cfb73a81",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.005840342957526445
+              },
+              {
+                "index": 1,
+                "value": 0.0009747924632392824
+              },
+              {
+                "index": 2,
+                "value": 0.014488776214420795
+              },
+              {
+                "index": 3,
+                "value": -0.1432202011346817
+              },
+              {
+                "index": 4,
+                "value": -0.007146344520151615
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8c36ae8c-c760-41fe-95f8-feb80ed58ad5",
+        "file_path": "orders.py",
+        "qualname": "cancel_order",
+        "lines": [
+          76,
+          92
+        ],
+        "source_sha256": "e2a698941fe3637081e7b052a7ef595aceec40c3586418eb503c392184fe9b24",
+        "annotations": {
+          "behavior": {
+            "text": "This function cancels a pending order owned by a specific user within a database transaction. It fetches the order with a row-level lock, validates ownership and current status, and requests the inventory API to release the reserved stock. Finally, it updates the order status to cancelled in the database and returns the cancellation status dictionary.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "cc15338395c27ee37a04ec2e29580dd11d0d4340dae9817df022c009c011121e",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.029690632596611977
+              },
+              {
+                "index": 1,
+                "value": 0.01695566438138485
+              },
+              {
+                "index": 2,
+                "value": -0.016219090670347214
+              },
+              {
+                "index": 3,
+                "value": -0.14510029554367065
+              },
+              {
+                "index": 4,
+                "value": 0.010187827050685883
+              }
+            ]
+          },
+          "errors": {
+            "text": "It raises HTTP exceptions with specific status codes for various error conditions: 404 if the order does not exist, 403 if the user does not own the order, 409 if the order is not in a pending state, and 502 if the inventory API fails to release the stock with a status code of 400 or higher. If the order is already cancelled, it safely returns the cancelled status without error.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "5464b5a1c2d72e6bd2589b11eafc4d3d4096c6e65f06bce5061abce9eac26715",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.02587462216615677
+              },
+              {
+                "index": 1,
+                "value": 0.02110576443374157
+              },
+              {
+                "index": 2,
+                "value": 0.008853679522871971
+              },
+              {
+                "index": 3,
+                "value": -0.1383700966835022
+              },
+              {
+                "index": 4,
+                "value": 0.032910581678152084
+              }
+            ]
+          },
+          "architecture": {
+            "text": "The function utilizes an asynchronous database connection to execute SQL queries and manage transactions with row-level locking. It also interacts with an external inventory service via an asynchronous HTTP client to delete reservations.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "98f1d1af9901058e7baa4d912412a0dbe081930ee78b5dcfd0881562a850a372",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.012340372428297997
+              },
+              {
+                "index": 1,
+                "value": 0.009806058369576931
+              },
+              {
+                "index": 2,
+                "value": 0.001257908414117992
+              },
+              {
+                "index": 3,
+                "value": -0.14470267295837402
+              },
+              {
+                "index": 4,
+                "value": 0.008508412167429924
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "cebb38a7-bd78-4351-b92e-04d16fe340ea",
+        "file_path": "payments.py",
+        "qualname": "charge_order",
+        "lines": [
+          16,
+          58
+        ],
+        "source_sha256": "293490476dc931ae15a26150b7371e6b0842d13d2e787a9e4a3e5f9d191bf569",
+        "annotations": {
+          "behavior": {
+            "text": "This function processes a payment charge for an order using an external HTTP gateway and persists the transaction in a PostgreSQL database. It validates that the amount is positive, the currency is supported, and an idempotency key is provided before checking for existing records. If the idempotency key matches an existing transaction with identical parameters, it returns the cached record; otherwise, it sends a charge request to the gateway and inserts a new payment record upon success.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "00713a3b6b34c7bc6916321d419bc4443e1ee77de241fea8b00d6a0a24ba7828",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.004247935023158789
+              },
+              {
+                "index": 1,
+                "value": 0.03905532881617546
+              },
+              {
+                "index": 2,
+                "value": 0.026970969513058662
+              },
+              {
+                "index": 3,
+                "value": -0.15212319791316986
+              },
+              {
+                "index": 4,
+                "value": -0.007541258353739977
+              }
+            ]
+          },
+          "errors": {
+            "text": "It raises HTTP 400 exceptions if validation fails for the amount, currency, or idempotency key, and an HTTP 409 conflict exception if an existing idempotency key is reused with different request parameters. Gateway timeouts raise an HTTP 504 status, request connection errors raise an HTTP 502 status, and unexpected gateway error responses or payment declines raise HTTP 402 or 502 status codes.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "4d78259f283cda906698ea3edef11a2d6bcb64b320dfa6b065e3afe2e8fbae30",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.01821049116551876
+              },
+              {
+                "index": 1,
+                "value": 0.009115203283727169
+              },
+              {
+                "index": 2,
+                "value": 0.03217553347349167
+              },
+              {
+                "index": 3,
+                "value": -0.14523127675056458
+              },
+              {
+                "index": 4,
+                "value": 0.02386324666440487
+              }
+            ]
+          },
+          "architecture": {
+            "text": "It interacts with a PostgreSQL database via an asyncpg connection to query and insert payment records. It also makes asynchronous HTTP requests using an httpx client dependency to communicate with an external payment gateway service.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "aa980546ab7c3d46b18579a490473411467849b47462d9a77c4b717ccf96eb1a",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": 0.004991709254682064
+              },
+              {
+                "index": 1,
+                "value": 0.016292573884129524
+              },
+              {
+                "index": 2,
+                "value": 0.023286577314138412
+              },
+              {
+                "index": 3,
+                "value": -0.14510653913021088
+              },
+              {
+                "index": 4,
+                "value": -0.015459229238331318
+              }
+            ]
+          }
+        },
+        "exact_raw_source_example": "async def charge_order(\n    order_id: str, amount: int, currency: str, idempotency_key: str,\n    db: Connection, gateway: AsyncClient,\n) -> dict:\n    \"\"\"Charge an order through the gateway and persist its payment in PostgreSQL.\n\n    A gateway idempotency key and a unique ledger key make retries reusable.\n    Currency and positive minor-unit amounts are validated before any network call.\n    \"\"\"\n    if amount <= 0:\n        raise HTTPException(status_code=400, detail=\"Amount must be positive\")\n    if currency not in SUPPORTED_CURRENCIES:\n        raise HTTPException(status_code=400, detail=\"Unsupported currency\")\n    if not idempotency_key:\n        raise HTTPException(status_code=400, detail=\"Idempotency key required\")\n    existing = await db.fetchrow(\"SELECT * FROM payments WHERE idempotency_key = $1\", idempotency_key)\n    if existing:\n        if existing[\"order_id\"] != order_id or existing[\"amount\"] != amount or existing[\"currency\"] != currency:\n            raise HTTPException(status_code=409, detail=\"Idempotency key reused with different request\")\n        return dict(existing)\n    try:\n        response = await gateway.post(\n            GATEWAY_CHARGE_PATH,\n            json={\"amount\": amount, \"currency\": currency, \"metadata\": {\"order_id\": order_id}},\n            headers={\"Idempotency-Key\": idempotency_key}, timeout=10,\n        )\n    except TimeoutException as exc:\n        raise HTTPException(status_code=504, detail=\"Gateway timed out; retry with the same key\") from exc\n    except RequestError as exc:\n        raise HTTPException(status_code=502, detail=\"Gateway connection failed\") from exc\n    if response.status_code == 402:\n        raise HTTPException(status_code=402, detail=\"Payment declined\")\n    if response.status_code >= 400:\n        raise HTTPException(status_code=502, detail=\"Gateway rejected payment\")\n    payment = response.json()\n    record = await db.fetchrow(\n        \"\"\"INSERT INTO payments (order_id, amount, currency, gateway_id, idempotency_key, status)\n           VALUES ($1, $2, $3, $4, $5, 'charged')\n           ON CONFLICT (idempotency_key) DO UPDATE SET idempotency_key = EXCLUDED.idempotency_key\n           RETURNING *\"\"\",\n        order_id, amount, currency, payment[\"id\"], idempotency_key,\n    )\n    return dict(record)\n"
+      },
+      {
+        "id": "21d3d759-6ee1-4adb-801f-9253030a50a4",
+        "file_path": "payments.py",
+        "qualname": "refund_payment",
+        "lines": [
+          61,
+          80
+        ],
+        "source_sha256": "46d899f158c49233704515a6139edc59f64cf4e4cf81a16548ccd66ddd169db7",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function processes a payment refund by validating the requested amount against an existing database record and communicating with an external payment gateway. It takes a payment identifier, an integer refund amount, a database connection, and an HTTP client as inputs. Upon successful validation and gateway processing, it updates the payment status in the database and returns a dictionary containing the payment ID, gateway refund ID, and refunded amount.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "7310ce13ccc6a7fad7e3af4f9b8e5bb8583f7fd5df9e6221f6b5e55f4bcdb031",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.029438495635986328
+              },
+              {
+                "index": 1,
+                "value": 0.009004557505249977
+              },
+              {
+                "index": 2,
+                "value": 0.024069231003522873
+              },
+              {
+                "index": 3,
+                "value": -0.13008776307106018
+              },
+              {
+                "index": 4,
+                "value": -0.025425469502806664
+              }
+            ]
+          },
+          "errors": {
+            "text": "The function raises explicit HTTP exceptions for various error conditions, including a 404 status if the payment is not found, a 400 status if the refund amount is less than or equal to zero or exceeds the original charge, and a 409 status if the payment has already been refunded. Gateway timeout exceptions are caught and raised as a 504 HTTP status, while responses with a status code of 400 or higher from the gateway result in a 502 HTTP status.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "2fc10a6f3f29c3b42d54cfde8f71f47193f57b545b5acffc84fae380358b0343",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.017345432192087173
+              },
+              {
+                "index": 1,
+                "value": 0.011256220750510693
+              },
+              {
+                "index": 2,
+                "value": 0.028249302878975868
+              },
+              {
+                "index": 3,
+                "value": -0.14681363105773926
+              },
+              {
+                "index": 4,
+                "value": 0.0008649312076158822
+              }
+            ]
+          },
+          "architecture": {
+            "text": "The function interacts with a PostgreSQL database using an asyncpg Connection to query and update payment records. It also makes an asynchronous HTTP POST request to an external service via an httpx AsyncClient using a specified idempotency key and timeout.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "0e4e3846995278f12eb797dace318fb097134d081c2c2aa2fab746fb5b5c094e",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.003657388733699918
+              },
+              {
+                "index": 1,
+                "value": 0.013543802313506603
+              },
+              {
+                "index": 2,
+                "value": -0.009116558358073235
+              },
+              {
+                "index": 3,
+                "value": -0.15164951980113983
+              },
+              {
+                "index": 4,
+                "value": -0.012440268881618977
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "d8135f9a-b72e-471c-b4c5-ada9b3270e3a",
+        "file_path": "payments.py",
+        "qualname": "get_payment_status",
+        "lines": [
+          83,
+          91
+        ],
+        "source_sha256": "4d72393a56898a0c567a7a75f3a55aa4a7578f1ae75babe6d71b5a8a63173dda",
+        "annotations": {
+          "behavior": {
+            "text": "This asynchronous function retrieves the current status of a payment by querying a database for its gateway identifier and then calling an external payment gateway. It takes a payment identifier, a database connection, and an HTTP client as inputs, returning a dictionary containing the payment identifier and its gateway status.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "bf4d10649eeb71c03539b0d7da519904542d1bd1f258486221f888018d5af05c",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.02097349427640438
+              },
+              {
+                "index": 1,
+                "value": 0.027792353183031082
+              },
+              {
+                "index": 2,
+                "value": -0.0029884944669902325
+              },
+              {
+                "index": 3,
+                "value": -0.14038819074630737
+              },
+              {
+                "index": 4,
+                "value": -0.0300586074590683
+              }
+            ]
+          },
+          "errors": {
+            "text": "The function raises an HTTP 404 exception if the payment identifier does not exist in the database. It raises an HTTP 503 exception if the external payment gateway returns a status code of 400 or higher. Request timeouts and network errors are not explicitly caught and will propagate.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "717195ef49d4a9bb42ad0a64258294d6f5219d38a95fa7ea590f1ddfc057f6ba",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.007916063070297241
+              },
+              {
+                "index": 1,
+                "value": 0.02690746635198593
+              },
+              {
+                "index": 2,
+                "value": 0.009432903490960598
+              },
+              {
+                "index": 3,
+                "value": -0.1454949826002121
+              },
+              {
+                "index": 4,
+                "value": 0.016953807324171066
+              }
+            ]
+          },
+          "architecture": {
+            "text": "It executes a SQL query using asyncpg against a PostgreSQL database to fetch the gateway identifier from the payments table. It also makes an asynchronous HTTP GET request using an httpx client to a payment intent endpoint with a five-second timeout.",
+            "dimensions": 768,
+            "norm": 1.0,
+            "nonzero_components": 768,
+            "vector_sha256": "e99d3a4f6c071b3bd121b20a66dbb7731e415f8daea46f474ac74f0e5c230723",
+            "nonzero_preview": [
+              {
+                "index": 0,
+                "value": -0.01294734701514244
+              },
+              {
+                "index": 1,
+                "value": 0.029972784221172333
+              },
+              {
+                "index": 2,
+                "value": 0.008890052326023579
+              },
+              {
+                "index": 3,
+                "value": -0.15338744223117828
+              },
+              {
+                "index": 4,
+                "value": -0.018628712743520737
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

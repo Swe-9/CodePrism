@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-dev="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CodePrism: multi-perspective vector annotations for intent-routed code search and impact analysis.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CodePrism · See your codebase from every angle">
+  <meta property="og:description" content="Cited answers about your code, a live dependency map, impact analysis and incident playbooks, generated from the code itself.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="noindex">
+  <title>CodePrism · See your codebase from every angle</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <!-- Applies saved theme, text size and developer mode before first paint. -->
+  <script src="/static/prefs.js"></script>
+  <script src="/static/app.js" defer></script>
+  <script src="/static/graph.js" defer></script>
+  <script src="/static/features.js" defer></script>
+</head>
+<body>
+  <!-- Sign-in / sign-up. Shown before the app whenever the server requires an account. -->
+  <section id="auth-screen" class="auth-screen hidden" aria-labelledby="auth-title">
+    <aside class="auth-product" aria-label="About CodePrism">
+      <a class="brand auth-brand" href="/" aria-label="CodePrism home">
+        <svg class="prism-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="pl-auth-f" x1="16" y1="4" x2="16" y2="27" gradientUnits="userSpaceOnUse"><stop class="pl-top"/><stop class="pl-bot" offset="1"/></linearGradient><linearGradient id="pl-auth-s" x1="8" y1="6" x2="24" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M.75 19.6 9.1 17.35"/><path class="tri" d="M16 4.25 27.4 25.75H4.6Z" fill="url(#pl-auth-f)" stroke="url(#pl-auth-f)"/><path class="facet" d="M16 4.25 27.4 25.75H4.6Z" stroke="url(#pl-auth-s)"/><path class="inner" d="M9.1 17.35 22.15 15.1"/><path class="ray r1" d="M21.55 14 31.25 9.6"/><path class="ray r2" d="M22.75 16.25 31.25 15.7"/><path class="ray r3" d="M23.95 18.5 31.25 21.8"/></svg>
+        <span class="brand-name">Code<b>Prism</b></span>
+      </a>
+      <p class="eyebrow">Code intelligence platform</p>
+      <h1 class="auth-headline">One codebase. <span class="spectral-text">Every angle.</span></h1>
+      <p class="auth-lede">CodePrism indexes a repository into a <strong>Multi-Perspective Vector Annotation Database</strong> and runs static analysis over it. Answers cite exact lines, the dependency map is drawn from the code itself, and failure scenarios are traced through real call paths.</p>
+      <ol class="lens-cards auth-lenses">
+        <li class="lens-card behavior"><span class="lens-card-col">behavior_vector</span><strong>What it does</strong><span>Inputs, outputs and business rules, in plain English.</span></li>
+        <li class="lens-card errors"><span class="lens-card-col">errors_vector</span><strong>What can go wrong</strong><span>Exceptions, status codes, retries and edge cases.</span></li>
+        <li class="lens-card architecture"><span class="lens-card-col">architecture_vector</span><strong>What it connects to</strong><span>Databases, caches, queues, APIs and services.</span></li>
+      </ol>
+      <ul class="auth-features">
+        <li><span class="af-dot" aria-hidden="true"></span><div><strong>Intent-routed retrieval</strong><p>Each annotation is embedded in its own pgvector column; a router searches only the lens that fits the question.</p></div></li>
+        <li><span class="af-dot" aria-hidden="true"></span><div><strong>Cited, verifiable answers</strong><p>Every claim links to source. X-ray checks each annotation against the parsed code and flags anything unsupported.</p></div></li>
+        <li><span class="af-dot" aria-hidden="true"></span><div><strong>Impact analysis</strong><p>Simulate an outage, slowdown, schema change or bad data and see the cascading error chain, affected endpoints and blind spots.</p></div></li>
+        <li><span class="af-dot" aria-hidden="true"></span><div><strong>Map, playbooks, 11 languages</strong><p>Dependency graph and incident runbooks for Python, JS/TS, Go, Java, Kotlin, C#, Rust, Ruby, PHP and C/C++. Code is parsed, never executed.</p></div></li>
+      </ul>
+      <p class="auth-privacy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Projects you add are private to your account. The demo project is shared with every account.</p>
+    </aside>
+    <main class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow" id="auth-kicker">Welcome back</p>
+        <h2 id="auth-title" class="auth-title">Sign in to CodePrism</h2>
+        <p class="auth-sub" id="auth-sub">Welcome back. Sign in to your projects.</p>
+        <div id="auth-notice" class="alert success hidden" role="status"></div>
+        <div class="segmented auth-switch" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="auth-tab-login" aria-selected="true" aria-pressed="true">Sign in</button>
+          <button type="button" role="tab" id="auth-tab-signup" aria-selected="false" aria-pressed="false">Create account</button>
+        </div>
+        <a class="btn google-btn hidden" id="google-signin" href="/auth/google/start"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8l4-3Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z"/></svg><span>Continue with Google</span></a>
+        <div class="auth-divider hidden" id="google-divider"><span>or use email</span></div>
+        <form id="auth-form" class="auth-form" novalidate>
+          <label class="auth-field hidden" id="auth-name-field"><span>Full name</span><input id="auth-name" class="control" type="text" autocomplete="name" maxlength="80" placeholder="Ada Lovelace"></label>
+          <label class="auth-field"><span>Work email</span><input id="auth-email" class="control" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+          <label class="auth-field"><span class="field-row">Password<button type="button" class="link-btn forgot-link hidden" id="forgot-open">Forgot password?</button></span><span class="password-wrap"><input id="auth-password" class="control" type="password" autocomplete="current-password" minlength="8" maxlength="256" placeholder="At least 8 characters" required><button type="button" class="reveal-btn" id="auth-reveal" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+            <small class="auth-hint hidden" id="auth-password-hint">8+ characters, with a number or symbol.</small></label>
+          <div id="auth-error" class="alert error hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Sign in</button>
+        </form>
+        <form id="forgot-form" class="auth-form hidden" novalidate>
+          <label class="auth-field"><span>Account email</span><input id="forgot-email" class="control" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+          <div id="forgot-error" class="alert error hidden" role="alert"></div>
+          <div id="forgot-done" class="alert success hidden" role="status"></div>
+          <button type="submit" class="btn btn-primary auth-submit" id="forgot-submit">Email me a reset link</button>
+          <button type="button" class="link-btn back-link" id="forgot-back">← Back to sign in</button>
+        </form>
+        <form id="reset-form" class="auth-form hidden" novalidate>
+          <label class="auth-field"><span>New password</span><input id="reset-password" class="control" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="At least 8 characters" required>
+            <small class="auth-hint">8+ characters, with a number or symbol. Other devices will be signed out.</small></label>
+          <label class="auth-field"><span>Confirm new password</span><input id="reset-confirm" class="control" type="password" autocomplete="new-password" maxlength="256" required></label>
+          <div id="reset-error" class="alert error hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary auth-submit" id="reset-submit">Set new password</button>
+          <button type="button" class="link-btn back-link" id="reset-back">← Back to sign in</button>
+        </form>
+        <div class="auth-divider" id="demo-divider"><span>or try a demo account</span></div>
+        <div class="auth-demos" id="auth-demos"></div>
+        <p class="auth-legal" id="auth-legal">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.<span class="legal-extra"> Imported code is summarised by Google Gemini, whose free tier may use it to improve Google products, so do not import confidential code.</span></p>
+      </div>
+    </main>
+  </section>
+
+  <a href="#question" class="skip-link">Skip to question</a>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar-group brand-group">
+        <a class="brand" href="/" aria-label="CodePrism home">
+          <svg class="prism-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="pl-top-f" x1="16" y1="4" x2="16" y2="27" gradientUnits="userSpaceOnUse"><stop class="pl-top"/><stop class="pl-bot" offset="1"/></linearGradient><linearGradient id="pl-top-s" x1="8" y1="6" x2="24" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M.75 19.6 9.1 17.35"/><path class="tri" d="M16 4.25 27.4 25.75H4.6Z" fill="url(#pl-top-f)" stroke="url(#pl-top-f)"/><path class="facet" d="M16 4.25 27.4 25.75H4.6Z" stroke="url(#pl-top-s)"/><path class="inner" d="M9.1 17.35 22.15 15.1"/><path class="ray r1" d="M21.55 14 31.25 9.6"/><path class="ray r2" d="M22.75 16.25 31.25 15.7"/><path class="ray r3" d="M23.95 18.5 31.25 21.8"/></svg>
+          <span class="brand-name">Code<b>Prism</b></span>
+        </a>
+        <label class="repo-picker">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+          <span class="sr-only">Project</span>
+          <select id="repository-select" class="control" title="Which project to look in"><option value="">Loading…</option></select>
+        </label>
+      </div>
+      <div class="titlebar-group actions-group">
+        <button type="button" class="btn btn-quiet" id="share-view" title="Copy a link to exactly what you are looking at (paste it in Slack, a PR or a doc)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="true" aria-label="Night mode" title="Switch between day and night mode">
+          <span class="theme-opt" data-mode="light"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="theme-label">Day</span></span>
+          <span class="theme-opt" data-mode="dark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="theme-label">Night</span></span>
+        </button>
+        <button type="button" class="btn" id="open-github" title="Import a public GitHub repository by URL"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>From GitHub</span></button>
+        <button type="button" class="btn btn-primary" id="open-ingest"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add code</span></button>
+        <details class="menu" id="view-menu">
+          <summary class="icon-btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary>
+          <div class="menu-panel">
+            <p class="menu-title">Preferences</p>
+            <div class="menu-row"><span>Text size</span><span class="stepper"><button type="button" id="font-dec" aria-label="Smaller text">A−</button><output id="font-size-value" aria-live="polite">16 px</output><button type="button" id="font-inc" aria-label="Larger text">A+</button></span></div>
+            <div class="menu-row layout-row"><span>Layout</span><span class="segmented"><button type="button" id="layout-columns" aria-pressed="true">Side by side</button><button type="button" id="layout-rows" aria-pressed="false">Stacked</button></span></div>
+            <label class="menu-row check"><span>Wrap long code lines</span><input type="checkbox" id="wrap-lines"></label>
+            <label class="menu-row check"><span>Show line numbers</span><input type="checkbox" id="line-numbers" checked></label>
+            <button type="button" class="btn btn-sm layout-row" id="reset-split">Reset pane sizes</button>
+            <div class="menu-divider"></div>
+            <details class="key-panel" id="key-panel">
+              <summary><span><strong>API key</strong> <span class="key-optional">(optional)</span><small id="key-panel-hint">Using the shared key. Add your own free Gemini key for higher limits.</small></span><span class="key-chevron" aria-hidden="true"></span></summary>
+              <form class="key-form" id="key-form" autocomplete="off">
+                <label for="key-input" class="sr-only">Your Gemini API key</label>
+                <div class="key-row"><input id="key-input" class="control control-sm" type="password" inputmode="text" placeholder="AIza…" spellcheck="false" autocomplete="off" maxlength="60"><button type="submit" class="btn btn-sm btn-primary" id="key-save">Use key</button></div>
+                <p class="key-help">Kept only in this browser tab (cleared when you close it). Sent with your requests, never stored on the server. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey ↗</a>.</p>
+                <button type="button" class="link-btn hidden" id="key-clear">Remove my key and use the shared one</button>
+              </form>
+            </details>
+            <div class="menu-divider"></div>
+            <label class="menu-row check"><span><strong>Developer mode</strong><small>Search settings, cURL, vectors, raw JSON and request log</small></span><input type="checkbox" id="dev-mode"></label>
+            <div class="dev-only menu-dev">
+              <div class="menu-links"><button type="button" class="link-btn" id="refresh-btn">Refresh status</button><a class="link-btn" href="/docs" target="_blank" rel="noopener">API docs ↗</a></div>
+              <dl class="shortcut-list">
+                <dt><kbd>⌘/Ctrl</kbd> <kbd>K</kbd></dt><dd>Focus question</dd>
+                <dt><kbd>⌘/Ctrl</kbd> <kbd>↵</kbd></dt><dd>Ask</dd>
+                <dt><kbd>⌘/Ctrl</kbd> <kbd>\</kbd></dt><dd>Toggle layout</dd>
+                <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next / previous result</dd>
+                <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Inspector tabs</dd>
+                <dt><kbd>/</kbd></dt><dd>Focus question or filter</dd>
+              </dl>
+            </div>
+          </div>
+        </details>
+        <details class="menu account-menu hidden" id="account-menu">
+          <summary class="account-chip" aria-label="Account" title="Account"><span class="avatar" id="account-avatar" aria-hidden="true">?</span></summary>
+          <div class="menu-panel account-panel">
+            <p class="menu-title">Account</p>
+            <div class="account-who"><span class="avatar avatar-lg" id="account-avatar-lg" aria-hidden="true">?</span><div><strong id="account-name">Signed in</strong><small id="account-email"></small></div></div>
+            <p class="account-note" id="account-note">Projects you add are private to this account. Shared projects are available to everyone.</p>
+            <div class="account-actions">
+              <button type="button" class="btn btn-sm" id="delete-project" title="Delete the selected project (only projects you added)">Delete this project</button>
+              <button type="button" class="btn btn-sm" id="sign-out">Sign out</button>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="account-links"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a><button type="button" class="link-btn danger-link" id="open-delete-account">Delete account…</button></div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div id="offline-banner" class="notice hidden"><strong>Demo mode</strong><span>Answers are basic previews until an AI key is connected. <span class="dev-inline">Set <code>GEMINI_API_KEY</code> in <code>.env</code>, restart, then re-index.</span></span></div>
+    <div id="connection-error" class="notice error hidden" role="alert"></div>
+
+    <div class="shell">
+      <nav class="rail view-tabs" aria-label="View">
+        <button type="button" data-view="search" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Ask</span></button>
+        <button type="button" data-view="library" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span>Code</span></button>
+        <button type="button" data-view="graph" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.4 6.3 7.2.9M6.6 8.4l1.8 7.2M16.4 10l-5.6 6.2"/></svg><span>Map</span></button>
+        <button type="button" data-view="playbooks" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Playbooks</span></button>
+        <div class="rail-spectrum" aria-hidden="true"><i class="behavior"></i><i class="errors"></i><i class="architecture"></i></div>
+      </nav>
+
+      <main class="workspace" id="workspace" data-layout="columns">
+        <section class="pane" id="pane-left" aria-label="Question and results">
+          <div id="search-view" class="pane-scroll">
+            <form id="ask-form" class="query">
+              <div class="query-head">
+                <label for="question"><span class="eyebrow">Ask</span>Ask your codebase anything</label>
+                <select id="history-select" class="control control-sm" aria-label="Recent questions"><option value="">Recent</option></select>
+              </div>
+              <div class="prompt-wrap">
+                <span class="prompt-glyph" aria-hidden="true">›</span>
+                <textarea id="question" name="question" rows="3" minlength="3" maxlength="2000" placeholder="Where do we handle payment timeouts?" required></textarea>
+              </div>
+              <div class="query-controls">
+                <label class="field"><span>Lens</span><select id="perspective-select" class="control"><option value="">Auto-route</option><option value="behavior">What it does</option><option value="errors">What can go wrong</option><option value="architecture">What it connects to</option></select></label>
+                <label class="field dev-only"><span class="mono">top_k</span><input id="top-k" class="control" type="number" min="1" max="8" step="1" value="4" inputmode="numeric"></label>
+                <button type="button" class="btn dev-only" id="copy-curl" title="Copy this request as a cURL command">Copy cURL</button>
+                <span class="spacer"></span>
+                <button class="btn btn-primary btn-ask" id="ask-button" type="submit"><span>Ask</span><kbd class="btn-kbd" aria-hidden="true">⌘↵</kbd></button>
+              </div>
+              <div id="ask-error" class="alert error hidden" role="alert"></div>
+              <div id="profile-warning" class="alert warning hidden"><span>This project needs to be re-indexed with the current AI settings before you can ask questions.</span><button type="button" id="reindex-button" class="btn btn-sm">Re-index now</button></div>
+            </form>
+
+            <div class="examples"><span>Try</span><button type="button" data-question="What does authenticate_user do?" data-lens=""><span class="lens-dot behavior"></span>How does login work?</button><button type="button" data-question="Where is HTTP 402 Payment declined handled?" data-lens=""><span class="lens-dot errors"></span>What happens when a payment is declined?</button><button type="button" data-question="Which functions connect to Redis cache?" data-lens=""><span class="lens-dot architecture"></span>What uses the Redis cache?</button><button type="button" data-question="How is shipping cost calculated for a parcel?" data-lens=""><span class="lens-dot behavior"></span>How is shipping priced?</button><button type="button" data-question="What happens when sending an email or SMS notification fails?" data-lens=""><span class="lens-dot errors"></span>What if a notification fails?</button></div>
+
+            <section class="route hidden" id="route-card" aria-label="How this question was searched">
+              <svg class="route-viz" viewBox="0 0 300 84" aria-hidden="true">
+                <path class="viz-beam" d="M0 44h98"/>
+                <path class="viz-tri" d="M118 8 152 76H84Z"/>
+                <g class="ray behavior" data-route="behavior"><path d="M104 44 300 14"/><text x="296" y="10" text-anchor="end">behavior_vector</text></g>
+                <g class="ray errors" data-route="errors"><path d="M104 44h196"/><text x="296" y="38" text-anchor="end">errors_vector</text></g>
+                <g class="ray architecture" data-route="architecture"><path d="m104 44 196 30"/><text x="296" y="82" text-anchor="end">architecture_vector</text></g>
+              </svg>
+              <div class="route-body">
+                <div class="route-row"><span class="route-label">Refracted into</span><span class="route-lenses"><span class="lens-chip" data-route="behavior"><span class="lens-dot behavior"></span>What it does</span><span class="lens-chip" data-route="errors"><span class="lens-dot errors"></span>What can go wrong</span><span class="lens-chip" data-route="architecture"><span class="lens-dot architecture"></span>What it connects to</span></span><span id="route-state" class="tag dev-only">idle</span></div>
+                <p id="route-reason" class="route-reason"></p>
+                <div id="route-details" class="route-details dev-only hidden"><code id="searched-column"></code><span id="route-confidence"></span><span id="route-time"></span></div>
+              </div>
+            </section>
+
+            <div id="search-loading" class="loading prism-loading hidden" role="status">
+              <svg class="prism-loader" viewBox="0 0 64 40" aria-hidden="true"><path class="pl-beam" d="M0 23h25"/><path class="pl-tri" d="M32 4 47 35H17Z"/><path class="pl-ray behavior" d="m38 20 26-13"/><path class="pl-ray errors" d="M39 23h25"/><path class="pl-ray architecture" d="m40 26 24 11"/></svg>
+              <span id="search-loading-text">Looking through your code…</span>
+            </div>
+            <div id="results-area" class="hidden" aria-live="polite">
+              <section class="answer"><div class="section-head"><h2 id="answer-title">Answer</h2><span class="head-actions"><span id="answer-mode" class="tag dev-only"></span><button type="button" class="btn btn-sm" id="share-search" title="Copy a link that re-runs this search">Share search</button></span></div><p id="answer-reason" class="answer-reason"></p><div id="answer-claims"></div><p class="fineprint dev-only" id="answer-disclaimer"></p></section>
+              <section><div class="section-head"><h2>Related code <span id="match-count" class="count"></span></h2><span class="fineprint">Click one to inspect it</span></div><div id="source-matches" class="result-list"></div></section>
+            </div>
+
+            <section id="welcome-card" class="empty-hint hero">
+              <div class="hero-copy">
+                <p class="eyebrow">How it works</p>
+                <h2>One function. <span class="spectral-text">Three lenses.</span></h2>
+                <p>Every function is annotated from three angles, and each angle is embedded as its own vector. Your question is routed to the lens that fits it, and each sentence of the answer cites real code.</p>
+              </div>
+              <ol class="lens-cards">
+                <li class="lens-card behavior"><span class="lens-card-col">behavior_vector</span><strong>What it does</strong><span>Plain-English behaviour, inputs and outputs.</span><em>“How does login work?”</em></li>
+                <li class="lens-card errors"><span class="lens-card-col">errors_vector</span><strong>What can go wrong</strong><span>Exceptions, status codes, retries and edge cases.</span><em>“What if a payment is declined?”</em></li>
+                <li class="lens-card architecture"><span class="lens-card-col">architecture_vector</span><strong>What it connects to</strong><span>Databases, caches, queues, APIs and services.</span><em>“What uses Redis?”</em></li>
+              </ol>
+              <form class="quick-github" data-quick-github aria-label="Import a GitHub repository">
+                <label for="quick-github-url">Or import any public GitHub repository</label>
+                <div class="quick-github-row"><input id="quick-github-url" class="control" type="url" inputmode="url" placeholder="https://github.com/owner/repo" autocomplete="off" spellcheck="false" required><button type="submit" class="btn btn-primary">Import</button></div>
+                <p class="fineprint">Paste the URL of any open repo page (code, README, issues, a branch, tag or commit). You'll see a preview before anything is indexed.</p>
+              </form>
+            </section>
+          </div>
+
+          <div id="library-view" class="pane-scroll hidden">
+            <section id="summary-card" class="summary-card hidden" aria-label="Project summary"></section>
+            <div class="library-controls"><label for="library-filter" class="sr-only">Find a function or file</label><input id="library-filter" class="control" type="search" placeholder="Find a function or file…"><button type="button" class="btn dev-only" id="library-refresh">Reload</button></div>
+            <div class="section-head"><h2>All functions</h2><span id="library-count" class="fineprint"></span></div>
+            <div id="library-list" class="result-list"></div>
+            <button type="button" id="library-more" class="btn hidden">Show more</button>
+            <p id="library-empty" class="empty hidden">Nothing here yet. Use <strong>Add code</strong> to index a project.</p>
+            <form class="quick-github library-github" data-quick-github aria-label="Import a GitHub repository">
+              <label for="library-github-url">Add a public GitHub repository</label>
+              <div class="quick-github-row"><input id="library-github-url" class="control" type="url" inputmode="url" placeholder="https://github.com/owner/repo" autocomplete="off" spellcheck="false" required><button type="submit" class="btn">Import</button></div>
+            </form>
+          </div>
+
+          <div id="graph-view" class="graph-view hidden">
+            <div class="graph-toolbar">
+              <label class="sr-only" for="graph-search">Find a node</label>
+              <input id="graph-search" class="control" type="search" list="graph-node-list" placeholder="Find Redis, payments, charge_order…" autocomplete="off">
+              <datalist id="graph-node-list"></datalist>
+              <span class="graph-filters">
+                <label class="check-chip"><input type="checkbox" id="graph-calls" checked> Calls</label>
+                <label class="check-chip"><input type="checkbox" id="graph-tables" checked> Tables</label>
+                <label class="check-chip" title="Edges named only by an AI annotation, not found in the code"><input type="checkbox" id="graph-annotation" checked> AI-only links</label>
+              </span>
+              <span class="spacer"></span>
+              <span class="zoom-group"><button type="button" class="icon-btn" id="graph-zoom-out" aria-label="Zoom out">−</button><button type="button" class="icon-btn" id="graph-zoom-in" aria-label="Zoom in">+</button><button type="button" class="btn btn-sm" id="graph-fit">Fit</button><button type="button" class="btn btn-sm layout-row" id="graph-expand" title="Give the map more room">Expand</button></span>
+            </div>
+            <div class="graph-stage">
+              <div id="graph-canvas" class="graph-canvas" tabindex="0" aria-label="Dependency map. Click a node to highlight everything connected to it."></div>
+              <div id="graph-status" class="graph-status" role="status">Loading map…</div>
+              <div class="graph-legend" aria-label="Legend">
+                <span><i class="lg lg-resource"></i>Service / datastore</span><span><i class="lg lg-table"></i>Table</span><span><i class="lg lg-function"></i>Function (colour = module)</span>
+                <span><i class="lg-line confirmed"></i>Code + AI agree</span><span><i class="lg-line code"></i>Code only</span><span><i class="lg-line annotation"></i>AI only</span><span><i class="lg-line calls"></i>Calls</span>
+                <span class="sim-legend"><i class="lg lg-sim-bad"></i>Error propagates</span><span class="sim-legend"><i class="lg lg-sim-warn"></i>Converted</span><span class="sim-legend"><i class="lg lg-sim-ok"></i>Contained</span><span class="sim-legend"><i class="lg lg-sim-queued"></i>Queued / background (fails later)</span>
+              </div>
+            </div>
+            <section id="graph-panel" class="graph-panel" aria-live="polite"><p class="fineprint">Click a service like <strong>Redis</strong> or a table like <strong>payments</strong> to highlight every function connected to it. Click a function to see what it touches, then open its X-ray.</p></section>
+          </div>
+
+          <div id="playbooks-view" class="pane-scroll hidden">
+            <div class="section-head first"><h2>Failure &amp; incident playbooks <span id="playbook-count" class="count"></span></h2><span class="head-actions"><a class="btn btn-sm" id="playbooks-download" download>Download .md</a></span></div>
+            <p class="fineprint playbook-intro">Generated automatically from the indexed code: which functions break when a dependency fails, how the code reacts, and where each error is raised. Review before relying on it.</p>
+            <div class="segmented playbook-filter" aria-label="Playbook type"><button type="button" data-pb-filter="all" aria-pressed="true">All</button><button type="button" data-pb-filter="incident" aria-pressed="false">Dependency outages</button><button type="button" data-pb-filter="failure" aria-pressed="false">Error signals</button></div>
+            <div id="playbook-list" class="playbook-list"></div>
+          </div>
+        </section>
+
+        <div class="splitter" id="splitter" role="separator" tabindex="0" aria-label="Resize panes" aria-controls="pane-left" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="80" aria-valuenow="46" title="Drag to resize · double-click to reset"></div>
+
+        <section class="pane" id="inspector" aria-label="Code viewer">
+          <div class="inspector-head">
+            <div class="inspector-title"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong id="inspector-name">Code viewer</strong><span id="inspector-path"></span></div>
+            <div class="inspector-actions"><button type="button" class="btn btn-sm" id="share-function" disabled title="Copy a link to this function and tab">Share</button><button type="button" class="btn btn-sm" id="copy-location" disabled>Copy location</button><button type="button" class="btn btn-sm" id="copy-source" disabled>Copy code</button></div>
+          </div>
+          <div class="tabs" role="tablist" id="inspector-tabs" aria-label="Code viewer tabs">
+            <button type="button" class="tab" role="tab" data-tab="source" aria-selected="true">Code</button>
+            <button type="button" class="tab" role="tab" data-tab="xray" aria-selected="false">X-ray</button>
+            <button type="button" class="tab" role="tab" data-tab="compare" aria-selected="false">Compare lenses</button>
+            <button type="button" class="tab" role="tab" data-tab="behavior" aria-selected="false"><span class="lens-dot behavior"></span>What it does</button>
+            <button type="button" class="tab" role="tab" data-tab="errors" aria-selected="false"><span class="lens-dot errors"></span>What can go wrong</button>
+            <button type="button" class="tab" role="tab" data-tab="architecture" aria-selected="false"><span class="lens-dot architecture"></span>Connections</button>
+            <button type="button" class="tab dev-only" role="tab" data-tab="vectors" aria-selected="false">Vectors</button>
+            <button type="button" class="tab dev-only" role="tab" data-tab="json" aria-selected="false">JSON</button>
+            <button type="button" class="tab dev-only" role="tab" data-tab="log" aria-selected="false">Log <span class="count" id="log-count">0</span></button>
+          </div>
+          <div class="inspector-body" id="inspector-body" role="tabpanel" tabindex="0" aria-labelledby="inspector-name"></div>
+          <div class="inspector-foot" id="inspector-foot"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span class="status-item"><span class="status-dot" id="db-status-dot"></span><span id="db-status">Connecting…</span></span>
+      <span class="status-item" id="provider-badge">checking AI…</span>
+      <button type="button" class="status-item key-badge hidden" id="key-badge">Shared key</button>
+      <span class="status-item" id="status-counts"></span>
+      <span class="status-item dev-only" id="db-version"></span>
+      <span class="status-item dev-only" id="status-profile"></span>
+      <span class="status-item push dev-only" id="status-last">no requests yet</span>
+      <span class="status-item status-legal"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a></span>
+    </footer>
+  </div>
+
+  <dialog id="delete-dialog" class="ingest-dialog confirm-dialog" aria-labelledby="delete-title">
+    <form id="delete-form" class="confirm-form" novalidate>
+      <div class="dialog-header"><div><p class="eyebrow danger">Danger zone</p><h2 id="delete-title">Delete your account</h2>
+        <p>This permanently deletes your account and every project you uploaded or imported. Shared demo projects are not affected. This cannot be undone.</p></div>
+        <button type="button" class="icon-btn" id="close-delete" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="confirm-list" id="delete-summary"></p>
+      <label class="auth-field"><span>Your password</span><input id="delete-password" class="control" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <label class="auth-field"><span>Type <strong>DELETE</strong> to confirm</span><input id="delete-confirm" class="control" type="text" autocomplete="off" spellcheck="false" maxlength="20" required></label>
+      <div id="delete-error" class="alert error hidden" role="alert"></div>
+      <div class="dialog-footer confirm-footer"><button type="button" class="btn" id="cancel-delete">Cancel</button><button type="submit" class="btn btn-danger-solid" id="confirm-delete" disabled>Delete account</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="ingest-dialog" class="ingest-dialog" aria-labelledby="ingest-title">
+    <div class="dialog-header"><div><p class="eyebrow">Import</p><h2 id="ingest-title">Add code</h2><p>Point CodePrism at a project in Python, JavaScript/TypeScript, Go, Java, Rust, C#, Ruby, PHP, C/C++ or Kotlin. Each function, plus each section of the docs and config, is read and annotated through three lenses.</p></div><button type="button" id="close-ingest" class="icon-btn" aria-label="Close">✕</button></div>
+    <div class="dialog-tabs" role="tablist" aria-label="How to add code"><button type="button" class="tab selected" id="tab-local" role="tab" aria-selected="true">Folder on this computer</button><button type="button" class="tab" id="tab-upload" role="tab" aria-selected="false">Upload a folder</button><button type="button" class="tab" id="tab-github" role="tab" aria-selected="false">GitHub URL</button></div>
+    <form id="ingest-form">
+      <div id="local-fields"><label for="folder-path">Folder path</label><input id="folder-path" class="control" value="sample_repo" placeholder="sample_repo"><p class="field-help">Try <code>sample_repo</code> to see how it works. Other folders must be inside the allowed project folder.</p><label for="repo-name">Project name <span>(optional)</span></label><input id="repo-name" class="control" placeholder="Same as folder name" maxlength="80"></div>
+      <div id="upload-fields" class="hidden"><div id="upload-dropzone" class="upload-dropzone"><strong>Drop a folder or source files here</strong><span>Python, JS/TS, Go, Java, Rust, C#, Ruby, PHP, C/C++, Kotlin, plus docs/config · up to 500 files / 8 MB</span><div class="upload-buttons"><button type="button" id="choose-folder" class="btn">Choose folder…</button><button type="button" id="choose-files" class="btn">Choose files…</button></div></div><input id="folder-upload" class="sr-only" type="file" webkitdirectory multiple tabindex="-1" aria-label="Choose a code folder"><input id="file-upload" class="sr-only" type="file" multiple tabindex="-1" aria-label="Choose source files"><p id="upload-selection" class="field-help">Nothing selected yet.</p></div>
+      <div id="github-fields" class="hidden">
+        <label for="github-url">Public GitHub repository URL</label>
+        <input id="github-url" class="control" type="url" inputmode="url" placeholder="https://github.com/owner/repo" autocomplete="off" spellcheck="false">
+        <p class="field-help">Paste a repo, or a <code>/tree/&lt;branch&gt;/&lt;folder&gt;</code> URL to import only part of it. Public repositories only; nothing is cloned or run. Try <button type="button" class="link-btn" data-github-example="https://github.com/pallets/itsdangerous">pallets/itsdangerous</button> (~60 functions).</p>
+        <label for="github-name">Project name <span>(optional)</span></label>
+        <input id="github-name" class="control" placeholder="gh-owner-repo" maxlength="80">
+        <label class="check-row"><input type="checkbox" id="github-tests"> Include tests, docs and examples</label>
+        <div id="github-preview" class="github-preview hidden" role="status"></div>
+      </div>
+      <p id="ingest-provider-notice" class="field-help"></p>
+      <p id="ingest-cap-note" class="field-help cap-note hidden"></p>
+      <div id="ingest-error" class="alert error hidden" role="alert"></div>
+      <div id="ingest-progress" class="loading hidden" role="status"><span class="spinner"></span><span id="ingest-progress-text">Reading and annotating your code…</span></div>
+      <div id="ingest-success" class="alert success hidden" role="status"></div>
+      <div id="ingest-summary" class="summary-card compact hidden"></div>
+      <div class="dialog-footer"><button class="btn btn-primary" id="ingest-button" type="submit">Add code</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Never upload local runtime, secrets, caches or generated reports with `vercel deploy`.
+.env
+.env.*
+!.env.example
+.runtime/
+.data/
+.venv/
+reports/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+.DS_Store

@@ -1,0 +1,43 @@
+postgres users: ['README.md § Additional Services', 'README.md § Key Features and Technologies', 'README.md § Use Cases', 'alembic.ini § lines 59-85', 'docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-python-kubernetes.yaml § lines 1-74', 'requirements.txt § lines 1-53']
+redis users: ['README.md § Key Features and Technologies', 'docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-compose.yml § lines 94-112', 'requirements.txt § lines 1-53']
+celery users: ['README.md § Key Features and Technologies', 'README.md § Use Cases', 'docker-compose.yml § lines 43-92', 'docker-compose.yml § lines 94-112', 'requirements.txt § lines 1-53', 'send_email_task']
+smtp users: ['docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-python-kubernetes.yaml § lines 1-74']
+
+===== T1 PostgreSQL outage | impact low | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 0, 'indirect': 0, 'total_functions': 89, 'references': 8, 'entry_points': 0, 'unhandled': 0, 'contained': 0, 'converted': 0}
+  chains: []
+  impact: ['No user-facing entry point was found on the chain; impact is limited to internal callers of PostgreSQL.']
+  blind spots: []
+  refs: ['README.md § Key Features and Technologies', 'README.md § Use Cases', 'README.md § Additional Services', 'alembic.ini § lines 59-85', 'requirements.txt § lines 1-53', 'docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-python-kubernetes.yaml § lines 1-74']
+
+===== T2 Redis outage | impact low | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 0, 'indirect': 0, 'total_functions': 89, 'references': 5, 'entry_points': 0, 'unhandled': 0, 'contained': 0, 'converted': 0}
+  chains: []
+  impact: ['No user-facing entry point was found on the chain; impact is limited to internal callers of Redis.']
+  blind spots: []
+  refs: ['README.md § Key Features and Technologies', 'requirements.txt § lines 1-53', 'docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-compose.yml § lines 94-112']
+
+===== T3 SMTP outage | impact low | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 0, 'indirect': 0, 'total_functions': 89, 'references': 3, 'entry_points': 0, 'unhandled': 0, 'contained': 0, 'converted': 0}
+  chains: []
+  impact: ['No user-facing entry point was found on the chain; impact is limited to internal callers of SMTP mail relay.']
+  blind spots: []
+  refs: ['docker-compose.yml § lines 1-41', 'docker-compose.yml § lines 43-92', 'docker-python-kubernetes.yaml § lines 1-74']
+
+===== T5 CRUDBase.create change | impact unknown | confidence low - No callers are visible, so the real impact cannot be estimated.
+  counts {'direct': 3, 'indirect': 0, 'total_functions': 89, 'references': 0, 'entry_points': 3, 'unhandled': 3, 'contained': 0, 'converted': 0}
+   hop1 create_blog                      propagates      eps=['HTTP POST'] via=CRUDBase.create src=['raw_code']
+   hop1 invite                           propagates      eps=['HTTP POST /invite'] via=CRUDBase.create src=['raw_code']
+   hop1 create_user                      propagates      eps=['HTTP POST'] via=CRUDBase.create src=['raw_code']
+  chains: ['CRUDBase.create → create_blog [user]', 'CRUDBase.create → create_user [user]', 'CRUDBase.create → invite [user]']
+  impact: ['Unknown: no callers of CRUDBase.create are visible in the index, so who is affected cannot be traced. Search for where it is registered or invoked (routes, jobs, consumers, other services).']
+  blind spots: [('no_callers', ['CRUDBase.create']), ('framework_handlers', ['create_blog', 'invite', 'create_user'])]
+  refs: []
+
+===== T6 verify_token change | impact low | confidence medium - Some chains stop at functions with no visible callers.
+  counts {'direct': 1, 'indirect': 0, 'total_functions': 89, 'references': 0, 'entry_points': 0, 'unhandled': 1, 'contained': 0, 'converted': 0}
+   hop1 get_current_user                 propagates      eps=[] via=verify_token src=['graph', 'raw_code']
+  chains: ['verify_token → get_current_user [caller]']
+  impact: ['No user-facing entry point was found on the chain; impact is limited to internal callers of verify_token.']
+  blind spots: [('dead_ends', ['get_current_user'])]
+  refs: []

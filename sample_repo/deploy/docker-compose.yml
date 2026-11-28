@@ -1,0 +1,20 @@
+# Local stack for the illustrative shop platform (not used by the ingestion agent).
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: shop
+    ports: ["5432:5432"]
+  redis:
+    image: redis:8
+    ports: ["6379:6379"]
+  checkout:
+    build: ../web
+    environment:
+      DATABASE_URL: postgres://shop@postgres/shop
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis]
+  gateway:
+    build: ../gateway
+    ports: ["8080:8080"]
+    depends_on: [redis]

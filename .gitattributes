@@ -1,0 +1,14 @@
+# Normalise text to LF in the repository; keep shell scripts LF on every platform.
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.svg text
+
+# Generated or vendored files: collapse in diffs and keep out of language statistics.
+uv.lock linguist-generated=true -diff
+app/static/app.css linguist-generated=true -diff
+sample_repo/** linguist-vendored=true
+docs/evaluation/**/*.txt linguist-documentation=true

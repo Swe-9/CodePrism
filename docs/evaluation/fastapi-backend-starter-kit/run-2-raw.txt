@@ -1,0 +1,123 @@
+stats {'functions': 89, 'resources': 5, 'tables': 3, 'call_edges': 44, 'edges': 119, 'provenance': {'confirmed': 25, 'code': 94}, 'contradictions': 0}
+nodes [('res:celery', 'Celery workers'), ('res:database', 'PostgreSQL (via ORM)'), ('res:postgresql', 'PostgreSQL'), ('res:redis', 'Redis'), ('res:smtp', 'SMTP mail relay'), ('table:blogs', 'blogs'), ('table:invitations', 'invitations'), ('table:users', 'users')]
+
+===== T1 PostgreSQL outage | impact high | confidence medium - Dynamic dispatch is used on the chain.
+  counts {'direct': 20, 'indirect': 4, 'total_functions': 89, 'references': 11, 'entry_points': 10, 'unhandled': 23, 'contained': 0, 'deferred': 0, 'converted': 1}
+   hop1 login                            propagates      eps=['HTTP POST /oauth-login'] via=Database (ORM)
+   hop1 create_blog                      propagates      eps=['HTTP POST'] via=Database (ORM)
+   hop1 get_invitations                  propagates      eps=['HTTP GET'] via=Database (ORM)
+   hop1 invite                           propagates      eps=['HTTP POST /invite'] via=Database (ORM)
+   hop1 accept_invitation                propagates      eps=['HTTP POST /accept/{token}'] via=Database (ORM)
+   hop1 resend_invitation                propagates      eps=['HTTP GET /resend/{email}'] via=Database (ORM)
+   hop1 create_user                      propagates      eps=['HTTP POST'] via=Database (ORM)
+   hop1 get_users                        propagates      eps=['HTTP GET'] via=Database (ORM)
+   hop1 get_db                           propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.get                     propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.get_by_field            propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.get_multi_by_field      propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.get_multi               propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.create                  propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.update                  propagates      eps=[] via=Database (ORM)
+   hop1 CRUDBase.remove                  propagates      eps=[] via=Database (ORM)
+   hop1 authenticate                     propagates      eps=[] via=Database (ORM)
+   hop1 get_current_active_user          converts        eps=[] via=Database (ORM)
+   hop1 verify_token                     propagates      eps=[] via=Database (ORM)
+   hop1 lifespan                         propagates      eps=['App startup'] via=Database (ORM)
+   hop2 login                            propagates      eps=['HTTP POST /login'] via=get_db
+   hop2 get_current_user                 propagates      eps=[] via=get_db
+   hop2 get_current_user_authorization   propagates      eps=[] via=get_db
+   hop2 add_new_role_in_org              propagates      eps=[] via=get_db
+  chains: ['Database (ORM) → get_db → login [user]', 'Database (ORM) → accept_invitation [user]', 'Database (ORM) → create_blog [user]', 'Database (ORM) → create_user [user]', 'Database (ORM) → get_invitations [user]', 'Database (ORM) → get_users [user]', 'Database (ORM) → invite [user]', 'Database (ORM) → lifespan [user]', 'Database (ORM) → login [user]', 'Database (ORM) → resend_invitation [user]', 'Database (ORM) → get_db → add_new_role_in_org [caller]', 'Database (ORM) → get_db → get_current_user [caller]']
+  impact: ['The app will not start while it is down: startup (lifespan) needs it and does not catch the error.', 'Unhandled errors (likely HTTP 500) at HTTP GET, HTTP GET /resend/{email}, HTTP POST, HTTP POST /accept/{token}, HTTP POST /invite and 2 more.']
+  blind spots: [('dead_ends', 5), ('dynamic_dispatch', 2), ('framework_handlers', 10)]
+
+===== T1b PostgreSQL outage (config node) | impact high | confidence medium - Dynamic dispatch is used on the chain.
+  counts {'direct': 20, 'indirect': 4, 'total_functions': 89, 'references': 11, 'entry_points': 10, 'unhandled': 23, 'contained': 0, 'deferred': 0, 'converted': 1}
+   hop1 login                            propagates      eps=['HTTP POST /oauth-login'] via=PostgreSQL
+   hop1 create_blog                      propagates      eps=['HTTP POST'] via=PostgreSQL
+   hop1 get_invitations                  propagates      eps=['HTTP GET'] via=PostgreSQL
+   hop1 invite                           propagates      eps=['HTTP POST /invite'] via=PostgreSQL
+   hop1 accept_invitation                propagates      eps=['HTTP POST /accept/{token}'] via=PostgreSQL
+   hop1 resend_invitation                propagates      eps=['HTTP GET /resend/{email}'] via=PostgreSQL
+   hop1 create_user                      propagates      eps=['HTTP POST'] via=PostgreSQL
+   hop1 get_users                        propagates      eps=['HTTP GET'] via=PostgreSQL
+   hop1 get_db                           propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.get                     propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.get_by_field            propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.get_multi_by_field      propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.get_multi               propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.create                  propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.update                  propagates      eps=[] via=PostgreSQL
+   hop1 CRUDBase.remove                  propagates      eps=[] via=PostgreSQL
+   hop1 authenticate                     propagates      eps=[] via=PostgreSQL
+   hop1 get_current_active_user          converts        eps=[] via=PostgreSQL
+   hop1 verify_token                     propagates      eps=[] via=PostgreSQL
+   hop1 lifespan                         propagates      eps=['App startup'] via=PostgreSQL
+   hop2 login                            propagates      eps=['HTTP POST /login'] via=get_db
+   hop2 get_current_user                 propagates      eps=[] via=get_db
+   hop2 get_current_user_authorization   propagates      eps=[] via=get_db
+   hop2 add_new_role_in_org              propagates      eps=[] via=get_db
+  chains: ['PostgreSQL → get_db → login [user]', 'PostgreSQL → accept_invitation [user]', 'PostgreSQL → create_blog [user]', 'PostgreSQL → create_user [user]', 'PostgreSQL → get_invitations [user]', 'PostgreSQL → get_users [user]', 'PostgreSQL → invite [user]', 'PostgreSQL → lifespan [user]', 'PostgreSQL → login [user]', 'PostgreSQL → resend_invitation [user]', 'PostgreSQL → get_db → add_new_role_in_org [caller]', 'PostgreSQL → get_db → get_current_user [caller]']
+  impact: ['The app will not start while it is down: startup (lifespan) needs it and does not catch the error.', 'Unhandled errors (likely HTTP 500) at HTTP GET, HTTP GET /resend/{email}, HTTP POST, HTTP POST /accept/{token}, HTTP POST /invite and 2 more.']
+  blind spots: [('dead_ends', 5), ('dynamic_dispatch', 2), ('framework_handlers', 10)]
+
+===== T2 Redis outage | impact low | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 2, 'indirect': 0, 'total_functions': 89, 'references': 5, 'entry_points': 2, 'unhandled': 1, 'contained': 0, 'deferred': 0, 'converted': 1}
+   hop1 invite                           converts    500 eps=['HTTP POST /invite'] via=Redis
+   hop1 resend_invitation                propagates      eps=['HTTP GET /resend/{email}'] via=Redis
+  chains: ['Redis → invite [user]', 'Redis → resend_invitation [user]']
+  impact: ['HTTP 500 from HTTP POST /invite.', 'Unhandled errors (likely HTTP 500) at HTTP GET /resend/{email}.', 'Partial writes: HTTP GET /resend/{email} (invitations), HTTP POST /invite (invitations) commit data before the failing call, so a failed request can leave rows behind.']
+  blind spots: [('framework_handlers', 1)]
+
+===== T3 SMTP outage | impact medium | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 2, 'indirect': 5, 'total_functions': 89, 'references': 3, 'entry_points': 5, 'unhandled': 3, 'contained': 0, 'deferred': 2, 'converted': 2}
+   hop1 send_email_async                 converts        eps=[] via=SMTP mail relay
+   hop1 send_email_background            converts        eps=[] via=SMTP mail relay
+   hop2 send_email_asynchronous          propagates      eps=['HTTP GET /send-email/asynchronous'] via=send_email_async
+   hop2 send_email_backgroundtasks       propagates      eps=['HTTP GET /backgroundtasks'] via=send_email_background
+   hop2 send_email_task                  propagates      eps=['Celery task'] via=send_email_async
+   hop3 invite                           deferred        eps=['HTTP POST /invite'] via=send_email_task
+   hop3 resend_invitation                deferred        eps=['HTTP GET /resend/{email}'] via=send_email_task
+  chains: ['SMTP mail relay → send_email_async → send_email_asynchronous [user]', 'SMTP mail relay → send_email_background → send_email_backgroundtasks [user]', 'SMTP mail relay → send_email_async → send_email_task → invite [deferred]', 'SMTP mail relay → send_email_async → send_email_task → resend_invitation [deferred]']
+  impact: ['Unhandled errors (likely HTTP 500) at Celery task, HTTP GET /backgroundtasks, HTTP GET /send-email/asynchronous.', 'Silent failure: HTTP GET /resend/{email}, HTTP POST /invite still report success because the work is queued; it fails later in the background worker and nobody is told.']
+  blind spots: [('framework_handlers', 3)]
+
+===== T4 users table change | impact high | confidence medium - Some chains stop at functions with no visible callers.
+  counts {'direct': 8, 'indirect': 5, 'total_functions': 89, 'references': 0, 'entry_points': 8, 'unhandled': 6, 'contained': 0, 'deferred': 0, 'converted': 0}
+   hop1 login                            partial         eps=['HTTP POST /oauth-login'] via=table users
+   hop1 invite                           propagates      eps=['HTTP POST /invite'] via=table users
+   hop1 resend_invitation                partial         eps=['HTTP GET /resend/{email}'] via=table users
+   hop1 create_user                      partial         eps=['HTTP POST'] via=table users
+   hop1 get_users                        propagates      eps=['HTTP GET'] via=table users
+   hop1 authenticate                     partial         eps=[] via=table users
+   hop1 get_current_active_user          partial         eps=[] via=table users
+   hop1 verify_token                     partial         eps=[] via=table users
+   hop2 login                            partial         eps=['HTTP POST /login'] via=authenticate
+   hop2 get_current_user                 propagates      eps=[] via=verify_token
+   hop3 create_blog                      propagates      eps=['HTTP POST'] via=get_current_user
+   hop3 get_current_user_authorization   propagates      eps=[] via=get_current_user
+   hop4 get_invitations                  propagates      eps=['HTTP GET'] via=get_current_user_authorization
+  chains: ['table users → verify_token → get_current_user → get_current_user_authorization → get_invitations [user]', 'table users → verify_token → get_current_user → create_blog [user]', 'table users → authenticate → login [user]', 'table users → create_user [user]', 'table users → get_users [user]', 'table users → invite [user]', 'table users → login [user]', 'table users → resend_invitation [user]', 'table users → get_current_active_user [caller]']
+  impact: ['Wrong or missing values can reach users through HTTP GET, HTTP GET /resend/{email}, HTTP POST, HTTP POST /invite, HTTP POST /login and 1 more.', 'Partial protection: login, resend_invitation, create_user, authenticate check some values before using them.', '13 function(s) read or write it; each must be updated in the same release or made tolerant first.']
+  blind spots: [('dead_ends', 1), ('framework_handlers', 4)]
+
+===== T5 CRUDBase.create change | impact medium | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 3, 'indirect': 0, 'total_functions': 89, 'references': 0, 'entry_points': 3, 'unhandled': 3, 'contained': 0, 'deferred': 0, 'converted': 0}
+   hop1 create_blog                      propagates      eps=['HTTP POST'] via=CRUDBase.create
+   hop1 invite                           propagates      eps=['HTTP POST /invite'] via=CRUDBase.create
+   hop1 create_user                      propagates      eps=['HTTP POST'] via=CRUDBase.create
+  chains: ['CRUDBase.create → create_blog [user]', 'CRUDBase.create → create_user [user]', 'CRUDBase.create → invite [user]']
+  impact: ['Wrong or missing values can reach users through HTTP POST, HTTP POST /invite.']
+  blind spots: [('framework_handlers', 3)]
+
+===== T6 verify_token change | impact high | confidence high - Every step is backed by code evidence and the call chain is fully visible.
+  counts {'direct': 1, 'indirect': 5, 'total_functions': 89, 'references': 0, 'entry_points': 4, 'unhandled': 5, 'contained': 0, 'deferred': 0, 'converted': 0}
+   hop1 get_current_user                 propagates      eps=[] via=verify_token
+   hop2 create_blog                      propagates      eps=['HTTP POST'] via=get_current_user
+   hop2 resend_invitation                partial         eps=['HTTP GET /resend/{email}'] via=get_current_user
+   hop2 get_current_user_authorization   propagates      eps=[] via=get_current_user
+   hop3 get_invitations                  propagates      eps=['HTTP GET'] via=get_current_user_authorization
+   hop3 invite                           propagates      eps=['HTTP POST /invite'] via=get_current_user_authorization
+  chains: ['verify_token → get_current_user → get_current_user_authorization → get_invitations [user]', 'verify_token → get_current_user → get_current_user_authorization → invite [user]', 'verify_token → get_current_user → create_blog [user]', 'verify_token → get_current_user → resend_invitation [user]']
+  impact: ['Wrong or missing values can reach users through HTTP GET, HTTP GET /resend/{email}, HTTP POST, HTTP POST /invite.', 'Partial protection: resend_invitation check some values before using them.']
+  blind spots: [('framework_handlers', 3)]
